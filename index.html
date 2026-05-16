@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica - Registro de Pacientes</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor{
+    width: 85%;
+    margin: auto;
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+
+h1, h2{
+    text-align: center;
+    color: #2c3e50;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea{
+    margin: 10px 0;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button{
+    padding: 12px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+button:hover{
+    background: #219150;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td{
+    border: 1px solid #ccc;
+}
+
+th{
+    background: #27ae60;
+    color: white;
+}
+
+th, td{
+    padding: 10px;
+    text-align: center;
+}
+
+.eliminar{
+    background: red;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+.eliminar:hover{
+    background: darkred;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>Registro de Pacientes</h1>
+
+    <form id="formPaciente">
+
+        <input type="text" id="nombre" placeholder="Nombre del paciente" required>
+
+        <input type="number" id="edad" placeholder="Edad" required>
+
+        <input type="text" id="telefono" placeholder="Teléfono" required>
+
+        <textarea id="sintomas" placeholder="Síntomas" required></textarea>
+
+        <button type="submit">Registrar Paciente</button>
+
+    </form>
+
+    <h2>Pacientes Registrados</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Teléfono</th>
+                <th>Síntomas</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaPacientes">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+const formulario = document.getElementById("formPaciente");
+const listaPacientes = document.getElementById("listaPacientes");
+
+formulario.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let edad = document.getElementById("edad").value;
+    let telefono = document.getElementById("telefono").value;
+    let sintomas = document.getElementById("sintomas").value;
+
+    let fila = document.createElement("tr");
+
+    fila.innerHTML = `
+        <td>${nombre}</td>
+        <td>${edad}</td>
+        <td>${telefono}</td>
+        <td>${sintomas}</td>
+        <td>
+            <button class="eliminar">Eliminar</button>
+        </td>
+    `;
+
+    listaPacientes.appendChild(fila);
+
+    formulario.reset();
+
+    fila.querySelector(".eliminar").addEventListener("click", function(){
+        fila.remove();
+    });
+
+});
+
+</script>
+
+</body>
+</html>
